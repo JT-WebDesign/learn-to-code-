@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--
+      HTML Notes:
+      - <!doctype html> tells the browser to use modern HTML parsing rules.
+      - <head> stores metadata (title, charset, viewport, linked files).
+      - <body> contains visible content.
+      - Semantic containers like <header>, <main>, <aside>, <section> describe intent.
+    -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learn The Code | Guided Coding School</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="background-shape shape-a" aria-hidden="true"></div>
+    <div class="background-shape shape-b" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <p class="kicker">Learn The Code</p>
+      <h1>From zero to coding confidence</h1>
+      <p class="subtitle">
+        A guided curriculum that starts simple, grows step-by-step, and checks your work as you go.
+      </p>
+    </header>
+
+    <!--
+      Layout Notes:
+      - Sidebar (<aside>) holds curriculum navigation.
+      - Lesson panel (<section>) holds active teaching content + challenge editor.
+      - IDs are used by JavaScript to update content dynamically.
+    -->
+    <main class="app-layout">
+      <aside class="sidebar card">
+        <div class="sidebar-header">
+          <h2>Curriculum</h2>
+          <p id="progressText">0 / 0 complete</p>
+        </div>
+
+        <div class="progress-track" aria-hidden="true">
+          <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <ol id="lessonList" class="lesson-list" aria-label="Lessons"></ol>
+      </aside>
+
+      <section class="lesson card" aria-live="polite">
+        <div class="lesson-top">
+          <p id="lessonStage" class="lesson-stage"></p>
+          <h2 id="lessonTitle"></h2>
+          <p id="lessonGoal" class="lesson-goal"></p>
+        </div>
+
+        <div id="lessonContent" class="lesson-content"></div>
+
+        <div class="example-wrap">
+          <p class="label">Example</p>
+          <pre><code id="lessonExample"></code></pre>
+        </div>
+
+        <section class="challenge-wrap">
+          <p class="label">Your Challenge</p>
+          <p id="challengePrompt" class="challenge-prompt"></p>
+
+          <textarea
+            id="codeEditor"
+            spellcheck="false"
+            aria-label="Code editor"
+          ></textarea>
+
+          <div class="action-row">
+            <button id="runBtn" class="btn btn-primary" type="button">Run Checks</button>
+            <button id="hintBtn" class="btn" type="button">Hint</button>
+            <button id="solutionBtn" class="btn" type="button">Show Solution</button>
+            <button id="resetBtn" class="btn" type="button">Reset Code</button>
+          </div>
+
+          <div id="hintPanel" class="message-panel hidden"></div>
+          <div id="solutionPanel" class="message-panel hidden"></div>
+          <div id="feedbackPanel" class="feedback-panel" role="status"></div>
+        </section>
+
+        <div class="nav-row">
+          <button id="prevBtn" class="btn" type="button">Previous Lesson</button>
+          <button id="nextBtn" class="btn btn-primary" type="button">Next Lesson</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/*
+  CSS Notes:
+  - :root stores design tokens as custom properties (variables).
+  - Layout is built with CSS Grid for major regions and Flexbox for button rows.
+  - Media queries adapt the app for smaller screens.
+  - Consistent spacing and typography improve readability and learning focus.
+*/
+
+:root {
+  --bg: #f4f1e8;
+  --ink: #192126;
+  --card: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(25, 33, 38, 0.12);
+  --accent: #0c7c59;
+  --accent-strong: #046247;
+  --accent-soft: rgba(12, 124, 89, 0.15);
+  --warning: #d07f1f;
+  --danger: #b33a3a;
+  --shadow: 0 24px 60px rgba(25, 33, 38, 0.12);
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Space Grotesk', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%, #f9e9c6 0%, transparent 35%),
+    radial-gradient(circle at 90% 20%, #d4f2df 0%, transparent 35%),
+    radial-gradient(circle at 50% 100%, #d7e6fa 0%, transparent 45%),
+    var(--bg);
+  padding: 2rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.background-shape {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.shape-a {
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(140deg, #f4b96a, #f9dfb0);
+  top: -60px;
+  left: -80px;
+}
+
+.shape-b {
+  width: 260px;
+  height: 260px;
+  background: linear-gradient(130deg, #4ebc92, #99dfbe);
+  bottom: -80px;
+  right: -70px;
+}
+
+.site-header {
+  max-width: 1080px;
+  margin: 0 auto 1.4rem;
+  animation: rise 500ms ease;
+}
+
+.kicker {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+}
+
+.site-header h1 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 700px;
+  line-height: 1.4;
+}
+
+.app-layout {
+  max-width: 1080px;
+  margin: 0 auto;
+  /* Two-column desktop layout: sidebar + lesson area */
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 1rem;
+  animation: rise 700ms ease;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.sidebar {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 72vh;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.sidebar-header h2 {
+  margin: 0;
+}
+
+.sidebar-header p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.progress-track {
+  margin: 0.8rem 0 1rem;
+  height: 10px;
+  background: rgba(25, 33, 38, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #0c7c59, #6bd3a8);
+  transition: width 260ms ease;
+}
+
+.lesson-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  overflow: auto;
+}
+
+.lesson-item {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  border: 1px solid rgba(25, 33, 38, 0.1);
+  border-radius: 14px;
+  padding: 0.65rem 0.75rem;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.lesson-item:hover {
+  transform: translateY(-1px);
+  border-color: rgba(12, 124, 89, 0.4);
+}
+
+.lesson-item.is-current {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px rgba(12, 124, 89, 0.25);
+}
+
+.lesson-item.is-complete {
+  border-color: rgba(12, 124, 89, 0.45);
+  background: rgba(12, 124, 89, 0.12);
+}
+
+.lesson-item.is-locked {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+.lesson-index {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(25, 33, 38, 0.7);
+}
+
+.lesson-name {
+  display: block;
+  margin-top: 0.1rem;
+  font-weight: 600;
+}
+
+.lesson {
+  padding: 1.2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.lesson-top h2 {
+  margin: 0.25rem 0;
+  font-size: clamp(1.3rem, 2.8vw, 2rem);
+}
+
+.lesson-stage {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.lesson-goal {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.lesson-content {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.lesson-content p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.lesson-content ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: rgba(25, 33, 38, 0.75);
+}
+
+pre {
+  margin: 0.4rem 0 0;
+  border-radius: 14px;
+  padding: 0.85rem;
+  background: #1c2428;
+  color: #f4f7f8;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.87rem;
+  line-height: 1.45;
+}
+
+.challenge-wrap {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.challenge-prompt {
+  margin: 0;
+  line-height: 1.45;
+}
+
+#codeEditor {
+  min-height: 240px;
+  border-radius: 14px;
+  border: 1px solid rgba(25, 33, 38, 0.18);
+  padding: 0.85rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  background: #fff;
+  color: #132027;
+  resize: vertical;
+}
+
+#codeEditor:focus {
+  outline: 2px solid rgba(12, 124, 89, 0.4);
+  border-color: rgba(12, 124, 89, 0.5);
+}
+
+.action-row,
+.nav-row {
+  /* Flexbox handles wrapping and spacing for responsive button groups */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.btn {
+  border: 1px solid rgba(25, 33, 38, 0.2);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(25, 33, 38, 0.45);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: linear-gradient(130deg, #0c7c59, #15a173);
+  color: #fff;
+}
+
+.message-panel,
+.feedback-panel {
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(25, 33, 38, 0.13);
+  background: rgba(255, 255, 255, 0.75);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.feedback-panel {
+  min-height: 92px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.87rem;
+}
+
+.feedback-panel.pass {
+  border-color: rgba(12, 124, 89, 0.5);
+  background: rgba(12, 124, 89, 0.12);
+}
+
+.feedback-panel.fail {
+  border-color: rgba(179, 58, 58, 0.5);
+  background: rgba(179, 58, 58, 0.11);
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  /* Collapse into one column on mobile/tablet widths */
+  body {
+    padding: 1rem;
+  }
+
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+  }
+
+  .lesson-list {
+    max-height: 280px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
